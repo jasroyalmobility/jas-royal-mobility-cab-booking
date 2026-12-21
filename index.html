@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071022" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JAS Royal Mobility" />
+  <title>JAS Royal Mobility — App & Booking</title>
+  <style>
+    :root {
+      --bg: #071022;
+      --card: #0d1c36;
+      --card-2: #13284b;
+      --gold: #d4af37;
+      --gold-bright: #f3d26b;
+      --text: #f5f7fb;
+      --muted: #b8c4d9;
+      --border: rgba(212, 175, 55, 0.35);
+      --ok: #1f8a5b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: linear-gradient(180deg, #050b18 0%, var(--bg) 50%, #09152a 100%);
+      color: var(--text);
+      padding-bottom: 88px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 16, 34, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-slot {
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1px solid var(--gold); background: var(--card-2);
+      display: grid; place-items: center; font-weight: 800; color: var(--gold-bright);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; color: var(--gold-bright); }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .lang-bar, .nav-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn, .nav-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .lang-btn.active, .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #071022; border-color: var(--gold-bright);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .toolbar-sub {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .hero, .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(19, 40, 75, 0.96), rgba(7, 16, 34, 0.98));
+      margin-bottom: 16px;
+    }
+    .hero h1 { margin: 0 0 8px; color: var(--gold-bright); font-size: 25px; }
+    .hero p { margin: 0 0 12px; color: var(--muted); line-height: 1.55; }
+    .regions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .chip {
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--border);
+      color: var(--gold-bright); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
+    .card h3 { margin: 0 0 6px; color: var(--gold-bright); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #071022; border: none; border-radius: 10px; padding: 10px 14px;
+      font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline {
+      background: var(--card-2); color: var(--gold-bright); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 10px 13px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--gold-bright); font-weight: 700; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; background: #081326; color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 10px; font-family: inherit;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; font-size: 14px; }
+    th { background: var(--card-2); color: var(--gold-bright); }
+    .box {
+      margin-top: 12px; background: #081326; border: 1px solid var(--gold);
+      border-radius: 10px; padding: 12px; white-space: pre-wrap; font-size: 13px; line-height: 1.5;
+    }
+    .status-ok { color: #6ee7b7; font-weight: 700; }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(5, 11, 24, 0.98); border-top: 1px solid var(--gold);
+      padding: 8px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .sticky-bar a {
+      text-align: center; text-decoration: none; padding: 8px 4px; border-radius: 8px;
+      font-size: 12px; font-weight: 800; color: #071022; background: var(--gold-bright);
+    }
+    .sticky-bar a.wa { background: #25d366; color: #05180d; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <!-- REPLACE LOGO HERE: <img src="logo.png" alt="JAS Royal Mobility" style="width:100%;height:100%;object-fit:cover" /> -->
+      <div class="logo-slot">JRM</div>
+      <div>
+        <div class="brand-title">JAS Royal Mobility</div>
+        <div class="brand-sub">SRS Travels &amp; Transport Group • Kanchipuram HQ</div>
+      </div>
+    </div>
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="ta" onclick="setLang('ta')">தமிழ்</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+      <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+      <button class="lang-btn" data-lang="te" onclick="setLang('te')">తెలుగు</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="toolbar-sub">
+      <nav class="nav-bar">
+        <button class="nav-btn active" data-tab="home" onclick="openTab('home')">🏠 Home</button>
+        <button class="nav-btn" data-tab="services" onclick="openTab('services')">Services</button>
+        <button class="nav-btn" data-tab="vehicles" onclick="openTab('vehicles')">Vehicles</button>
+        <button class="nav-btn" data-tab="tariff" onclick="openTab('tariff')">Tariff</button>
+        <button class="nav-btn" data-tab="calc" onclick="openTab('calc')">Fare Calc</button>
+        <button class="nav-btn" data-tab="booking" onclick="openTab('booking')">Booking</button>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="installAppBtn" class="btn-gold" style="padding:7px 12px;font-size:12px;" onclick="triggerInstall()">📲 Install App</button>
+        <label style="display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;color:var(--muted);">
+          <input type="checkbox" id="autoHomeToggle" checked style="width:auto;" /> Auto-Home (60s)
+        </label>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <section id="panel-home" class="panel active">
+      <div class="hero">
+        <h1 id="heroTitle">JAS Royal Mobility — ராயல் பயணம் &amp; தென்னிந்திய சுற்றுலா</h1>
+        <p id="heroDesc">
+          No. 51, Vivekananda Nagar, Kosalai, Enathur Road, Konerikuppam, Kanchipuram - 631502.
+          Office: 04427264447 | Mobile: 9790064442, 9944400588.
+        </p>
+        <div class="regions">
+          <span class="chip">Tamil Nadu</span>
+          <span class="chip">Karnataka</span>
+          <span class="chip">Kerala</span>
+          <span class="chip">Andhra Pradesh</span>
+          <span class="chip">Telangana</span>
+          <span class="chip">Puducherry (Pondicherry)</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn-gold" onclick="openTab('booking')">Book Cab Now</button>
+          <button class="btn-outline" onclick="openTab('calc')">Calculate Fare</button>
+          <a class="btn-outline" href="tel:9790064442">📞 9790064442</a>
+          <a class="btn-outline" href="tel:9944400588">📞 9944400588</a>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Temple &amp; Family Tours</h3><p>Kanchipuram, Tirupati, Madurai, Rameshwaram, Guruvayur, Hyderabad &amp; Pondicherry.</p></div>
+        <div class="card"><h3>Group &amp; Corporate</h3><p>Ertiga Tour M, Innova Crysta &amp; Tempo Traveller with 300 km/day slab.</p></div>
+        <div class="card"><h3>Sheets + Telegram + WA</h3><p>Bookings auto-log to Google Sheets (via Apps Script) and format EN + தமிழ் WhatsApp alerts.</p></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="panel-services" class="panel">
+      <div class="toolbar-sub"><h2 style="margin:0;color:var(--gold-bright);">Services</h2><button class="btn-outline" onclick="goHome()">← Home</button></div>
+      <div class="grid">
+        <div class="card"><h3>Temple Tours</h3><p>Darshan &amp; heritage circuits across 6 regions.</p></div>
+        <div class="card"><h3>Family Tours</h3><p>Hill stations, waterfalls, beaches &amp; pure-veg route planning.</p></div>
+        <div class="card"><h3>Group Tours</h3><p>Weddings, events &amp; NRI/International guest transfers.</p></div>
+        <div class="card"><h3>Airport &amp; Railway</h3><p>Chennai Airport, Egmore, Central, Katpadi &amp; Arakkonam.</p></div>
+      </div>
+    </section>
+
+    <!-- VEHICLES -->
+    <section id="panel-vehicles" class="panel">
+      <div class="toolbar-sub"><h2 style="margin:0;color:var(--gold-bright);">Vehicles</h2><button class="btn-outline" onclick="goHome()">← Home</button></div>
+      <div class="grid">
+        <div class="card"><h3>Sedan (4+1)</h3><p>City, airport &amp; executive rides.</p></div>
+        <div class="card"><h3>Maruti Ertiga Tour M (6+1)</h3><p>Signature family &amp; South India tour SUV.</p></div>
+        <div class="card"><h3>Innova Crysta (7+1)</h3><p>Long-distance luxury &amp; NRI comfort.</p></div>
+        <div class="card"><h3>Tempo Traveller</h3><p>12–17 seater group &amp; pilgrimage travel.</p></div>
+      </div>
+    </section>
+
+    <!-- TARIFF -->
+    <section id="panel-tariff" class="panel">
+      <div class="toolbar-sub"><h2 style="margin:0;color:var(--gold-bright);">Tariff Table (300 km/day)</h2><button class="btn-outline" onclick="goHome()">← Home</button></div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Vehicle</th><th>Est. Rate</th><th>Driver Bata/Day</th><th>Extras</th></tr></thead>
+          <tbody>
+            <tr><td>Sedan</td><td>₹14/km</td><td>₹400</td><td>Toll, Parking, State Permit</td></tr>
+            <tr><td>Ertiga SUV</td><td>₹18/km</td><td>₹500</td><td>Toll, Parking, State Permit</td></tr>
+            <tr><td>Innova Crysta</td><td>₹22/km</td><td>₹600</td><td>Toll, Parking, State Permit</td></tr>
+            <tr><td>Tempo Traveller</td><td>₹26/km</td><td>₹800</td><td>Toll, Parking, State Permit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="panel-calc" class="panel">
+      <div class="toolbar-sub"><h2 style="margin:0;color:var(--gold-bright);">Fare Calculator</h2><button class="btn-outline" onclick="goHome()">← Home</button></div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Vehicle</label><select id="calcVehicle"><option value="14,400,Sedan">Sedan (₹14/km)</option><option value="18,500,Ertiga SUV">Ertiga SUV (₹18/km)</option><option value="22,600,Innova Crysta">Innova Crysta (₹22/km)</option><option value="26,800,Tempo Traveller">Tempo Traveller (₹26/km)</option></select></div>
+          <div><label>Days</label><input type="number" id="calcDays" value="1" min="1" /></div>
+          <div><label>Total Km (Min 300/day)</label><input type="number" id="calcKm" value="300" min="1" /></div>
+        </div>
+        <div class="cta-row" style="margin-top:12px;"><button class="btn-gold" onclick="calcFare()">Calculate</button></div>
+        <div id="calcBox" class="box">Enter days &amp; km to calculate indicative fare.</div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="panel-booking" class="panel">
+      <div class="toolbar-sub"><h2 style="margin:0;color:var(--gold-bright);">Booking &amp; Auto-Dispatch</h2><button class="btn-outline" onclick="goHome()">← Home</button></div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Customer Name *</label><input id="bName" required placeholder="Full name" /></div>
+          <div><label>Phone *</label><input id="bPhone" required placeholder="10-digit mobile" /></div>
+          <div><label>Region</label><select id="bRegion"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Puducherry (Pondicherry)</option></select></div>
+          <div><label>Pickup Location *</label><input id="bPickup" required placeholder="Kanchipuram / Chennai Airport" /></div>
+          <div><label>Drop / Tour Plan *</label><input id="bDrop" required placeholder="Tirupati / Pondicherry / Ooty" /></div>
+          <div><label>Travel Date</label><input type="date" id="bDate" /></div>
+          <div><label>WhatsApp Target</label><select id="bWa"><option value="919790064442">9790064442</option><option value="919944400588">9944400588</option></select></div>
+          <div><label>Apps Script Webhook URL (Optional)</label><input id="bWebhook" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+        </div>
+        <div class="cta-row" style="margin-top:12px;">
+          <button class="btn-gold" onclick="submitBooking(true)">Submit &amp; Send WhatsApp (EN + தமிழ்)</button>
+          <button class="btn-outline" onclick="submitBooking(false)">Log to Sheet Only</button>
+          <button class="btn-outline" onclick="copySmsText()">Copy SMS / Telegram Text</button>
+        </div>
+        <div id="bStatus" class="box">Ready. Fill required fields and submit.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <a href="tel:9790064442">Call 1</a>
+    <a class="wa" href="https://wa.me/919790064442" target="_blank" rel="noopener">WA 1</a>
+    <a href="tel:9944400588">Call 2</a>
+    <a class="wa" href="https://wa.me/919944400588" target="_blank" rel="noopener">WA 2</a>
+  </div>
+
+  <script>
+    const WEBHOOK_DEFAULT = ""; // Paste your Google Apps Script Web App URL here if desired
+
+    const i18n = {
+      ta: { t: "JAS Royal Mobility — ராயல் பயணம் & தென்னிந்திய சுற்றுலா", d: "எண் 51, விவேகானந்தர் நகர், கொசலை, ஏனாத்தூர் சாலை, கோனேரிக்குப்பம், காஞ்சிபுரம் - 631502. ஆபீஸ்: 04427264447 | மொபைல்: 9790064442, 9944400588." },
+      en: { t: "JAS Royal Mobility — Royal Comfort & South India Tours", d: "No. 51, Vivekananda Nagar, Kosalai, Enathur Road, Konerikuppam, Kanchipuram - 631502. Office: 04427264447 | Mobile: 9790064442, 9944400588." },
+      hi: { t: "JAS Royal Mobility — दक्षिण भारत टूर एवं कैब बुकिंग", d: "कांचीपुरम - 631502। तमिलनाडु, कर्नाटक, केरल, आंध्र प्रदेश, तेलंगाना और पुडुचेरी।" },
+      kn: { t: "JAS Royal Mobility — ದಕ್ಷಿಣ ಭಾರತ ಪ್ರವಾಸ ಮತ್ತು ಕ್ಯಾಬ್ ಬುಕಿಂಗ್", d: "ಕಾಂಚೀಪುರಂ - 631502। ತಮಿಳುನಾಡು, ಕರ್ನಾಟಕ, ಕೇರಳ, ಆಂಧ್ರಪ್ರದೇಶ, ತೆಲಂಗಾಣ, ಪುದುಚೇರಿ." },
+      ml: { t: "JAS Royal Mobility — സൗത്ത് ഇന്ത്യ ടൂർ & ക്യാബ് ബുക്കിംഗ്", d: "കാഞ്ചീപുരം - 631502. തമിഴ്നാട്, കർണാടക, കേരളം, ആന്ധ്രാപ്രദേശ്, തെലങ്കാന, പുതുച്ചേരി." },
+      te: { t: "JAS Royal Mobility — సౌత్ ఇండియా టూర్స్ & క్యాబ్ బుకింగ్", d: "కంచిపురం - 631502. తమిళనాడు, కర్ణాటక, కేరళ, ఆంధ్రప్రదేశ్, తెలంగాణ, పుదుచ్చేరి." }
+    };
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        alert("Chrome Menu (⋮) → 'Add to Home screen' அல்லது 'Install app' என்பதைத் தட்டவும்.");
+      }
+    }
+
+    let idleTimer = null;
+    function resetIdle() {
+      clearTimeout(idleTimer);
+      const on = document.getElementById("autoHomeToggle")?.checked;
+      const active = document.querySelector(".panel.active")?.id;
+      if (on && active !== "panel-home") idleTimer = setTimeout(goHome, 60000);
+    }
+    function openTab(tab) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("panel-" + tab)?.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      resetIdle();
+    }
+    function goHome() { openTab("home"); }
+    function setLang(lang) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const x = i18n[lang] || i18n.ta;
+      document.getElementById("heroTitle").textContent = x.t;
+      document.getElementById("heroDesc").textContent = x.d;
+      resetIdle();
+    }
+    function calcFare() {
+      const [r, b, name] = document.getElementById("calcVehicle").value.split(",");
+      const days = Math.max(1, Number(document.getElementById("calcDays").value || 1));
+      const km = Math.max(days * 300, Number(document.getElementById("calcKm").value || 300));
+      const total = km * Number(r) + days * Number(b);
+      document.getElementById("calcBox").textContent =
+        `${name} | Days: ${days} | Billable Km: ${km}\nEst. Fare: ₹${total.toLocaleString("en-IN")} (மதிப்பிடப்பட்ட கட்டணம் — டோல்/பெர்மிட் தவிர)`;
+      resetIdle();
+    }
+    function buildMessage() {
+      const payload = {
+        name: document.getElementById("bName").value.trim(),
+        phone: document.getElementById("bPhone").value.trim(),
+        region: document.getElementById("bRegion").value,
+        pickup: document.getElementById("bPickup").value.trim(),
+        drop: document.getElementById("bDrop").value.trim(),
+        date: document.getElementById("bDate").value || "Flexible",
+        source: "JAS Royal Mobility PWA"
+      };
+      const text =
+        `JAS Royal Mobility Booking (EN & தமிழ்)\n` +
+        `Name / பெயர்: ${payload.name}\n` +
+        `Phone / போன்: ${payload.phone}\n` +
+        `Region / பகுதி: ${payload.region}\n` +
+        `Pickup / புறப்படும் இடம்: ${payload.pickup}\n` +
+        `Drop / சேரும் இடம்: ${payload.drop}\n` +
+        `Date / தேதி: ${payload.date}`;
+      return { payload, text };
+    }
+    async function submitBooking(openWa) {
+      const { payload, text } = buildMessage();
+      if (!payload.name || !payload.phone || !payload.pickup || !payload.drop) {
+        document.getElementById("bStatus").textContent = "Please fill Name, Phone, Pickup & Drop.";
+        return;
+      }
+      const url = (document.getElementById("bWebhook").value.trim() || WEBHOOK_DEFAULT);
+      let sheetMsg = "Webhook URL not set (local preview only).";
+      if (url) {
+        try {
+          await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+          sheetMsg = "Sent to Google Sheets / Telegram webhook.";
+        } catch (e) {
+          sheetMsg = "Webhook error; use WhatsApp/SMS below.";
+        }
+      }
+      document.getElementById("bStatus").innerHTML = `<span class="status-ok">${sheetMsg}</span>\n\n${text}`;
+      if (openWa) {
+        const waNum = document.getElementById("bWa").value;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      }
+      resetIdle();
+    }
+    function copySmsText() {
+      const { text } = buildMessage();
+      navigator.clipboard?.writeText(text);
+      document.getElementById("bStatus").textContent = "Copied for SMS / Telegram:\n\n" + text;
+    }
+    ["click","keydown","input","touchstart"].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
+  </script>
+</body>
+</html>
