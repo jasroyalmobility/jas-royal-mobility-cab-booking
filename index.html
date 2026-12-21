@@ -1,628 +1,492 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ta">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAS ROYAL MOBILITY | Premium Travel & Transport</title>
-<meta name="description" content="Premium car rental, outstation taxi, temple tours, airport transfers and group travel across Tamil Nadu and South India.">
-<style>
-:root{
- --gold:#d6b46a;--gold2:#f4dfaa;--black:#080b10;
- --navy:#101722;--card:#151e2b;--white:#fff;
- --muted:#b7c0cd;--green:#20c878;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.65}
-button,input,select,textarea{font:inherit}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer}
-header{
- position:sticky;top:0;z-index:100;
- background:rgba(8,11,16,.96);backdrop-filter:blur(15px);
- border-bottom:1px solid #b9984b55;
-}
-.nav{max-width:1250px;margin:auto;padding:13px 20px;
- display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-size:19px;font-weight:900;letter-spacing:1.5px;color:var(--gold)}
-.brand small{display:block;font-size:10px;color:#ddd;letter-spacing:2px}
-nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-nav a{font-size:12px;color:#eee}
-nav a:hover{color:var(--gold)}
-.lang{background:#17202b;color:white;border:1px solid var(--gold);
- padding:8px;border-radius:8px;max-width:125px}
-.btn{display:inline-block;border:0;border-radius:7px;padding:12px 19px;
- font-weight:800;background:linear-gradient(135deg,#f3dfa8,#b18a3e);
- color:#111;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn.green{background:var(--green);color:white}
-.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.hero{
- min-height:590px;display:flex;align-items:center;
- background:linear-gradient(90deg,#070a10 0%,#070a10e8 45%,#070a1070 100%),
- url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-.wrap{max-width:1200px;margin:auto;padding:65px 22px}
-.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.12;max-width:750px}
-.gold{color:var(--gold)}
-.hero p{max-width:650px;color:#d3d8df;margin:20px 0 28px;font-size:17px}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold;margin-bottom:14px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:25px;flex-wrap:wrap;margin-top:38px;color:#ddd;font-size:13px}
-section{scroll-margin-top:85px}
-.section{max-width:1200px;margin:auto;padding:75px 22px}
-.section-head{text-align:center;margin-bottom:35px}
-.section-head h2{font-size:clamp(27px,4vw,40px);margin-bottom:8px}
-.section-head p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
-.card{background:linear-gradient(145deg,#172230,#0e141e);
- border:1px solid #d6b46a30;border-radius:14px;padding:25px}
-.card h3{color:var(--gold2);margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px}
-.card .symbol{font-size:30px;margin-bottom:12px}
-.card .btn{margin-top:17px}
-.feature-band{background:#101722;border-top:1px solid #d6b46a33;border-bottom:1px solid #d6b46a33}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.photo{width:100%;border-radius:14px;min-height:300px;object-fit:cover}
-ul.clean{list-style:none;color:#ddd;margin-top:15px}
-ul.clean li{margin:9px 0}
-ul.clean li:before{content:"✦ ";color:var(--gold)}
-.tariff{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
-.tariff th,.tariff td{padding:13px;border-bottom:1px solid #ffffff20;text-align:left}
-.tariff th{color:var(--gold)}
-.tariff td{color:#ddd}
-.calculator{background:#111a26;border:1px solid #d6b46a55;
- border-radius:16px;padding:25px;max-width:850px;margin:auto}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field label{display:block;color:var(--gold2);font-size:13px;margin-bottom:5px}
-.field input,.field select,.field textarea{
- width:100%;padding:12px;background:#080e17;color:white;
- border:1px solid #39485a;border-radius:7px;outline:none
-}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.full{grid-column:1/-1}
-.result{margin-top:20px;padding:18px;background:#080e17;border-radius:10px;
- border:1px solid #d6b46a55}
-.result strong{color:var(--gold);font-size:23px}
-.note{font-size:12px;color:#aeb8c5;margin-top:10px}
-.faq details{background:#151e2b;padding:17px;margin:10px 0;border-radius:9px}
-.faq summary{cursor:pointer;color:var(--gold2);font-weight:bold}
-.faq p{color:var(--muted);padding-top:10px}
-footer{background:#05070b;border-top:1px solid #b9984b55}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-footer p,footer a{color:#adb6c1;font-size:13px}
-footer a{display:block;margin:7px 0}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:300;
- align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{width:min(620px,100%);max-height:92vh;overflow:auto;
- background:#121c29;border:1px solid var(--gold);border-radius:15px;padding:24px}
-.modal-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
-.close{background:none;border:0;color:white;font-size:27px}
-.float{position:fixed;right:17px;bottom:18px;z-index:150;
- display:flex;flex-direction:column;gap:10px}
-.float a{border-radius:50px;padding:12px 17px;font-size:13px;font-weight:bold;
- box-shadow:0 4px 18px #0008}
-.wa{background:#20c878;color:white}.call{background:var(--gold);color:#111}
-.small{font-size:12px;color:#aeb8c5}
-@media(max-width:850px){
- nav{display:none}.grid{grid-template-columns:1fr 1fr}
- .two{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:560px){
- .grid,.fields,.footer-grid{grid-template-columns:1fr}
- .hero{min-height:530px}.wrap{padding:50px 18px}
- .section{padding:55px 17px}
- .brand{font-size:15px}.full{grid-column:auto}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b16" />
+  <title>JAS Royal Mobility — Corporate & Luxury Mobility Platform</title>
+  <style>
+    :root {
+      --bg: #050b16;
+      --surface: #0b1528;
+      --surface-2: #112240;
+      --gold: #d8b24c;
+      --gold-hi: #f7df94;
+      --ink: #f6f8fc;
+      --muted: #b8c6dc;
+      --line: rgba(247, 223, 148, 0.28);
+      --wa: #1fb85a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(216, 178, 76, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(36, 92, 184, 0.24), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(5, 11, 22, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      padding: 10px 16px;
+    }
+    .hdr-in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .crest {
+      width: 48px; height: 48px; border-radius: 13px;
+      border: 1.5px solid var(--gold-hi);
+      background: linear-gradient(145deg, var(--surface-2), var(--bg));
+      display: grid; place-items: center; color: var(--gold-hi); font-weight: 900; letter-spacing: 1px;
+      overflow: hidden;
+    }
+    .crest img { width: 100%; height: 100%; object-fit: cover; }
+    .b-title { color: var(--gold-hi); font-weight: 900; font-size: 17px; }
+    .b-sub { color: var(--muted); font-size: 11px; }
+    .langs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .lang-btn {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-hi)); color: var(--bg); border-color: var(--gold-hi); }
+
+    .nav-row { max-width: 1200px; margin: 8px auto 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-row a {
+      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: var(--surface);
+    }
+    .nav-row a:hover { color: var(--gold-hi); border-color: var(--line); }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
+
+    /* Hero */
+    .hero {
+      border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+      background: linear-gradient(135deg, rgba(17, 34, 64, 0.95), rgba(5, 11, 22, 0.98));
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: center;
+    }
+    .eyebrow { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(216,178,76,0.16); border: 1px solid var(--line); color: var(--gold-hi); font-size: 11px; font-weight: 900; letter-spacing: 0.8px; }
+    .hero h1 { margin: 12px 0 10px; font-size: 30px; line-height: 1.2; color: var(--gold-hi); }
+    .hero p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .chip { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--gold-hi); background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .btn { text-decoration: none; border: none; border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-hi)); color: var(--bg); }
+    .btn-wa { background: var(--wa); color: #051b0e; }
+    .btn-ghost { background: var(--surface-2); color: var(--gold-hi); border: 1px solid var(--line); }
+
+    .hero-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .hero-panel h3 { margin: 0 0 10px; color: var(--gold-hi); font-size: 16px; }
+    .kv { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
+    .kv:last-child { border-bottom: none; }
+
+    /* Section Headings */
+    .sec { margin-top: 34px; }
+    .sec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 16px; }
+    .sec-top h2 { margin: 4px 0 0; font-size: 24px; color: var(--gold-hi); }
+    .sec-top p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    /* Service Tariff Cards (Individual Trade Cards) */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .t-card {
+      background: linear-gradient(180deg, var(--surface), #070f1d);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .t-card:hover { transform: translateY(-3px); border-color: var(--gold-hi); }
+    .t-tag { font-size: 11px; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: 0.7px; }
+    .t-card h3 { margin: 6px 0; font-size: 18px; color: var(--ink); }
+    .t-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .t-rate { font-size: 17px; font-weight: 900; color: var(--gold-hi); margin-bottom: 12px; }
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .act-grid a, .act-grid button { text-decoration: none; text-align: center; border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 900; border: none; cursor: pointer; }
+    .c-call { background: var(--surface-2); color: var(--gold-hi); border: 1px solid var(--line) !important; }
+    .c-wa { background: var(--wa); color: #051b0e; }
+    .c-book { grid-column: 1 / -1; background: linear-gradient(135deg, var(--gold), var(--gold-hi)); color: var(--bg); }
+
+    /* Interactive Route Mapper */
+    .mapper {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--gold-hi); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit;
+    }
+    .map-canvas {
+      background: #060d1a; border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    }
+    .map-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--gold-hi); font-weight: 800; }
+
+    /* Luxury Booking Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      background: rgba(2, 6, 14, 0.82); backdrop-filter: blur(8px); padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, var(--surface-2), var(--bg));
+      border: 1.5px solid var(--gold-hi); border-radius: 22px; padding: 22px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; color: var(--gold-hi); font-size: 20px; }
+    .close-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px; font-weight: 900; cursor: pointer; }
+    .preview-box { margin-top: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; white-space: pre-wrap; font-size: 12px; line-height: 1.55; color: var(--gold-hi); }
+
+    /* Sticky Primary Bar (9790064442 Primary + 9944400588 Substitute) */
+    .sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      background: rgba(5, 11, 22, 0.98); border-top: 1px solid var(--gold);
+      padding: 8px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+    }
+    .sticky a { text-decoration: none; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 12px; font-weight: 900; }
+    .sticky .wa { background: var(--wa); color: #051b0e; }
+    .sticky .call { background: linear-gradient(135deg, var(--gold), var(--gold-hi)); color: var(--bg); }
+    .sticky .alt { background: var(--surface-2); color: var(--gold-hi); border: 1px solid var(--line); }
+
+    @media (max-width: 860px) { .hero, .mapper { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="#top">
+        <!-- REPLACE LOGO: <img src="logo.png" alt="JAS Royal Mobility" /> -->
+        <div class="crest">JRM</div>
+        <div>
+          <div class="b-title">JAS Royal Mobility</div>
+          <div class="b-sub">SRS Travels &amp; Transport Group • Kanchipuram HQ</div>
+        </div>
+      </a>
+      <div class="langs">
+        <button class="lang-btn active" data-lang="ta" onclick="setLang('ta')">தமிழ்</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+        <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+        <button class="lang-btn" data-lang="te" onclick="setLang('te')">తెలుగు</button>
+      </div>
+    </div>
+    <nav class="nav-row">
+      <a href="#services">Service Tariff Cards</a>
+      <a href="#mapper">Route Mapping</a>
+      <a href="#tours">Temple / Family / Group</a>
+      <a href="#fleet">Fleet</a>
+      <a href="javascript:void(0)" onclick="openBookingModal('Executive Booking', 'Custom', '₹3,200')">Luxury Booking Popup</a>
+    </nav>
+  </header>
 
-<header>
- <div class="nav">
-  <a class="brand" href="#home">JAS ROYAL MOBILITY
-   <small>PREMIUM TRAVEL & TRANSPORT</small>
-  </a>
-  <nav>
-   <a href="#home" data-t="home">HOME</a>
-   <a href="#about" data-t="about">ABOUT</a>
-   <a href="#services" data-t="services">SERVICES</a>
-   <a href="#fleet" data-t="fleet">OUR FLEET</a>
-   <a href="#tariffs" data-t="tariffs">TARIFFS</a>
-   <a href="#estimate" data-t="estimate">FARE ESTIMATE</a>
-   <a href="#contact" data-t="contact">CONTACT</a>
-  </nav>
-  <select class="lang" id="language" aria-label="Select language">
-   <option value="en">English</option>
-   <option value="ta">தமிழ்</option>
-   <option value="hi">हिन्दी</option>
-   <option value="kn">ಕನ್ನಡ</option>
-   <option value="ml">മലയാളം</option>
-   <option value="te">తెలుగు</option>
-  </select>
- </div>
-</header>
+  <main id="top" class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">CORPORATE &amp; LUXURY DISPATCH • 6 REGIONS</span>
+        <h1 id="heroTitle">JAS Royal Mobility — Signature South India Mobility</h1>
+        <p id="heroDesc">
+          Head Office: No. 51, Vivekananda Nagar, Kosalai, Enathur Road, Konerikuppam, Kanchipuram - 631502.
+          Primary Call &amp; WhatsApp: <strong>9790064442</strong> • Alternate Call: <strong>9944400588</strong> • Office: <strong>04427264447</strong>.
+        </p>
+        <div class="chips">
+          <span class="chip">Tamil Nadu</span>
+          <span class="chip">Karnataka</span>
+          <span class="chip">Kerala</span>
+          <span class="chip">Andhra Pradesh</span>
+          <span class="chip">Telangana</span>
+          <span class="chip">Puducherry (Pondicherry)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="openBookingModal('Corporate & Luxury Cab', '300 km/day Slab', '₹3,200')">Open Luxury Booking</button>
+          <a class="btn btn-wa" href="https://wa.me/919790064442" target="_blank" rel="noopener">WhatsApp 9790064442</a>
+          <a class="btn btn-ghost" href="tel:9790064442">Call 9790064442</a>
+          <a class="btn btn-ghost" href="tel:9944400588">Alternate Call 9944400588</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Dispatch Command Summary</h3>
+        <div class="kv"><span>Primary WA &amp; Call</span><strong>9790064442</strong></div>
+        <div class="kv"><span>Substitute Call</span><strong>9944400588</strong></div>
+        <div class="kv"><span>Landline HQ</span><strong>04427264447</strong></div>
+        <div class="kv"><span>Outstation Slab</span><strong>300 km / day</strong></div>
+        <div class="kv"><span>Dispatch Format</span><strong>EN + தமிழ் + Selected Lang</strong></div>
+      </div>
+    </section>
 
-<main>
-<section class="hero" id="home">
- <div class="wrap">
-  <div class="eyebrow">YOUR JOURNEY. OUR COMMITMENT.</div>
-  <h1>Travel in <span class="gold">Luxury.</span><br>Arrive with Confidence.</h1>
-  <p>Premium travel and transport solutions for outstation journeys,
-  temple tours, airport transfers, family travel and corporate mobility
-  across Tamil Nadu and South India.</p>
-  <div class="actions">
-   <button class="btn" onclick="openBooking('General Travel Booking')">BOOK YOUR RIDE</button>
-   <a class="btn green" href="https://wa.me/919790064442?text=Hello%20JAS%20ROYAL%20MOBILITY%2C%20I%20need%20a%20travel%20booking." target="_blank">WHATSAPP BOOKING</a>
-   <a class="btn outline" href="#estimate">ESTIMATE YOUR FARE</a>
+    <!-- All Mobility Services with Individual Tariff Trade Cards -->
+    <section id="services" class="sec">
+      <div class="sec-top">
+        <div>
+          <span class="eyebrow">INDIVIDUAL TARIFF TRADE CARDS</span>
+          <h2>Local, Hourly, Outstation, Rental, Round Trip &amp; One-Way Drop</h2>
+        </div>
+        <p>ஒவ்வொரு சேவைக்கும் தனித்தனி கட்டண அட்டை &amp; 9790064442 நேரடி இணைப்பு.</p>
+      </div>
+      <div class="cards" id="serviceCards"></div>
+    </section>
+
+    <!-- Route Mapping -->
+    <section id="mapper" class="sec">
+      <div class="sec-top">
+        <div>
+          <span class="eyebrow">CORRIDOR ROUTE MAPPING</span>
+          <h2>Local &amp; Regional Route Mapper</h2>
+        </div>
+        <p>புறப்படும் இடம் &amp; சேரும் இடம் தேர்ந்தெடுத்து தூரம், நேரம் மற்றும் மதிப்பீடு பாருங்கள்.</p>
+      </div>
+      <div class="mapper">
+        <div class="form-grid">
+          <div>
+            <label>Pickup Corridor</label>
+            <select id="routeFrom" onchange="drawRoute()">
+              <option value="Kanchipuram HQ">Kanchipuram HQ</option>
+              <option value="Chennai Airport">Chennai Airport</option>
+              <option value="Vellore">Vellore</option>
+              <option value="Chengalpattu">Chengalpattu</option>
+            </select>
+          </div>
+          <div>
+            <label>Drop / Destination</label>
+            <select id="routeTo" onchange="drawRoute()">
+              <option value="Chennai Airport">Chennai Airport</option>
+              <option value="Puducherry (Pondicherry)">Puducherry (Pondicherry)</option>
+              <option value="Tirupati">Tirupati</option>
+              <option value="Tiruvannamalai">Tiruvannamalai</option>
+              <option value="Mahabalipuram">Mahabalipuram</option>
+              <option value="Bengaluru">Bengaluru</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Vehicle Class</label>
+            <select id="routeVeh" onchange="drawRoute()">
+              <option value="14">Sedan (4+1) — ₹14/km</option>
+              <option value="18">Maruti Ertiga Tour M (6+1) — ₹18/km</option>
+              <option value="22">Toyota Innova Crysta (6+1) — ₹22/km</option>
+            </select>
+          </div>
+          <div class="full btn-row">
+            <button class="btn btn-gold" onclick="bookMappedRoute()">Book This Route in Luxury Popup</button>
+          </div>
+        </div>
+        <div class="map-canvas">
+          <svg id="routeSvg" viewBox="0 0 420 140" width="100%">
+            <line x1="55" y1="70" x2="365" y2="70" stroke="#f7df94" stroke-width="4" stroke-dasharray="8 6" />
+            <circle cx="55" cy="70" r="12" fill="#d8b24c" />
+            <circle cx="365" cy="70" r="12" fill="#1fb85a" />
+            <text id="svgFrom" x="55" y="108" fill="#f6f8fc" font-size="13" text-anchor="middle">Kanchipuram HQ</text>
+            <text id="svgTo" x="365" y="108" fill="#f6f8fc" font-size="13" text-anchor="middle">Chennai Airport</text>
+            <text id="svgMid" x="210" y="42" fill="#f7df94" font-size="13" text-anchor="middle">~75 km • ~2h</text>
+          </svg>
+          <div class="map-stats" id="routeStats">Est. Distance: 75 km • Est. Time: 2 hrs • Indicative Fare: ₹3,200</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temple, Family & Group Tours -->
+    <section id="tours" class="sec">
+      <div class="sec-top">
+        <div>
+          <span class="eyebrow">CURATED JOURNEYS</span>
+          <h2>Temple Tour, Family Tour, Group Tour, Airport &amp; Railway</h2>
+        </div>
+      </div>
+      <div class="cards" id="tourCards"></div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="sec">
+      <div class="sec-top">
+        <div>
+          <span class="eyebrow">EXECUTIVE FLEET</span>
+          <h2>Swift Dzire CNG, Ertiga Tour M, Innova Crysta &amp; Tempo Traveller</h2>
+        </div>
+      </div>
+      <div class="cards" id="fleetCards"></div>
+    </section>
+  </main>
+
+  <!-- Luxury Booking Modal -->
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">JAS Royal Mobility — Luxury Booking</h3>
+        <button class="close-btn" onclick="closeBookingModal()">✕</button>
+      </div>
+      <div class="form-grid">
+        <div><label>Service / Tariff Card</label><input id="mService" readonly /></div>
+        <div><label>Indicative Fare</label><input id="mFare" readonly /></div>
+        <div><label>Customer Name *</label><input id="mName" placeholder="Full name" /></div>
+        <div><label>Customer Phone *</label><input id="mPhone" placeholder="10-digit mobile" /></div>
+        <div><label>Pickup Location</label><input id="mPickup" value="Kanchipuram HQ" /></div>
+        <div><label>Drop / Destination</label><input id="mDrop" placeholder="Chennai Airport / Pondicherry" /></div>
+        <div><label>Travel Date</label><input type="date" id="mDate" /></div>
+        <div><label>Region</label><select id="mRegion"><option>Tamil Nadu</option><option>Puducherry (Pondicherry)</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option></select></div>
+      </div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-wa" onclick="dispatchModalWhatsApp()">Send to WhatsApp 9790064442 (EN + தமிழ்)</button>
+        <button class="btn btn-ghost" onclick="copyModalBrief()">Copy Dispatch Brief</button>
+      </div>
+      <div id="mPreview" class="preview-box">Fill details above to generate rich dual-language dispatch brief.</div>
+    </div>
   </div>
-  <div class="trust">
-   <span>✦ Premium Travel Experience</span>
-   <span>✦ Professional Drivers</span>
-   <span>✦ Local & Outstation</span>
-   <span>✦ Tamil Nadu & South India</span>
+
+  <!-- Sticky Primary Bar -->
+  <div class="sticky">
+    <a class="call" href="tel:9790064442">Call 9790064442</a>
+    <a class="wa" href="https://wa.me/919790064442" target="_blank" rel="noopener">WhatsApp 9790064442</a>
+    <a class="alt" href="tel:9944400588">Alt Call 9944400588</a>
   </div>
- </div>
-</section>
 
-<section id="about">
- <div class="section two">
-  <div>
-   <div class="eyebrow">WELCOME TO JAS ROYAL MOBILITY</div>
-   <h2>More than a ride.<br><span class="gold">A premium journey.</span></h2>
-   <p style="color:var(--muted);margin-top:15px">
-    JAS ROYAL MOBILITY – Premium Travel & Transport, based in
-    Kanchipuram, provides organised travel solutions for individuals,
-    families, groups and corporate customers.
-   </p>
-   <ul class="clean">
-    <li>Local and outstation travel arrangements</li>
-    <li>Temple tours and pilgrimage journeys</li>
-    <li>Airport pickup and drop services</li>
-    <li>Family, group and corporate transportation</li>
-    <li>Cars, SUVs, Tempo Travellers and buses</li>
-   </ul>
-   <button class="btn" onclick="openBooking('Travel Enquiry')">PLAN YOUR JOURNEY</button>
-  </div>
-  <img class="photo" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85" alt="Premium travel vehicle">
- </div>
-</section>
+  <script>
+    const PRIMARY_NUM = "9790064442";
+    const ALT_NUM = "9944400588";
+    let lang = "ta";
 
-<section class="feature-band" id="services">
- <div class="section">
-  <div class="section-head">
-   <div class="eyebrow">TRAVEL SOLUTIONS</div>
-   <h2>Our <span class="gold">Services</span></h2>
-   <p>Choose a service to view its booking form.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="symbol">🚘</div><h3>Local Travel</h3>
-    <p>Comfortable local rides, hourly packages and city transportation.</p>
-    <button class="btn" onclick="openBooking('Local Travel')">BOOK LOCAL</button></div>
-   <div class="card"><div class="symbol">🛣️</div><h3>Outstation Trips</h3>
-    <p>One-way drops, round trips and multi-day journeys across South India.</p>
-    <button class="btn" onclick="openBooking('Outstation Travel')">BOOK OUTSTATION</button></div>
-   <div class="card"><div class="symbol">🛕</div><h3>Temple Tours</h3>
-    <p>Temple visits, pilgrimage routes and customised spiritual tours.</p>
-    <button class="btn" onclick="openBooking('Temple Tour')">PLAN TEMPLE TOUR</button></div>
-   <div class="card"><div class="symbol">✈️</div><h3>Airport Transfers</h3>
-    <p>Airport pickup and drop with planned travel coordination.</p>
-    <button class="btn" onclick="openBooking('Airport Transfer')">BOOK AIRPORT RIDE</button></div>
-   <div class="card"><div class="symbol">👨‍👩‍👧‍👦</div><h3>Family & Group Tours</h3>
-    <p>Family holidays, group travel and customised tour packages.</p>
-    <button class="btn" onclick="openBooking('Family & Group Tour')">PLAN GROUP TRIP</button></div>
-   <div class="card"><div class="symbol">🏢</div><h3>Corporate Travel</h3>
-    <p>Employee transportation, business travel and event mobility.</p>
-    <button class="btn" onclick="openBooking('Corporate Transport')">CORPORATE ENQUIRY</button></div>
-  </div>
- </div>
-</section>
+    const SERVICES = [
+      { tag: "LOCAL BOOKING", name: "Local Booking", desc: "City, temple & silk shopping rides.", rate: "From ₹1,200" },
+      { tag: "HOURLY PACKAGE", name: "Hourly Package", desc: "4 Hr/40 km, 6 Hr/60 km, 8 Hr/80 km.", rate: "From ₹1,600" },
+      { tag: "OUTSTATION", name: "Outstation Taxi", desc: "300 km/day slab across 6 regions.", rate: "₹14–₹26 / km" },
+      { tag: "RENTAL", name: "Corporate Rental", desc: "Monthly, event & executive rentals.", rate: "Custom Slab" },
+      { tag: "ROUND TRIP", name: "Round Trip", desc: "Up & down multi-day tour packages.", rate: "300 km/day" },
+      { tag: "ONE-WAY DROP", name: "One-Way Drop Taxi", desc: "Pay only for one-way drop corridors.", rate: "Best Drop Rate" }
+    ];
 
-<section id="fleet">
- <div class="section">
-  <div class="section-head">
-   <div class="eyebrow">OUR VEHICLE OPTIONS</div>
-   <h2>Choose Your <span class="gold">Fleet</span></h2>
-   <p>Vehicle allocation is subject to availability and trip requirements.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="symbol">🚗</div><h3>Premium Cars</h3>
-    <p>Comfortable cars for local travel, airport transfers and outstation trips.</p>
-    <button class="btn" onclick="openBooking('Premium Car')">SELECT CAR</button></div>
-   <div class="card"><div class="symbol">🚙</div><h3>SUV Vehicles</h3>
-    <p>Spacious SUV options for families and longer journeys.</p>
-    <button class="btn" onclick="openBooking('SUV')">SELECT SUV</button></div>
-   <div class="card"><div class="symbol">🚐</div><h3>Tempo Traveller</h3>
-    <p>Group travel, temple tours and family journeys.</p>
-    <button class="btn" onclick="openBooking('Tempo Traveller')">SELECT TEMPO</button></div>
-   <div class="card"><div class="symbol">🚐</div><h3>Mini Bus</h3>
-    <p>Group transportation and organised tour requirements.</p>
-    <button class="btn" onclick="openBooking('Mini Bus')">SELECT MINI BUS</button></div>
-   <div class="card"><div class="symbol">🚌</div><h3>Bus Services</h3>
-    <p>Large group and event transportation arrangements.</p>
-    <button class="btn" onclick="openBooking('Bus')">SELECT BUS</button></div>
-   <div class="card"><div class="symbol">⭐</div><h3>Custom Fleet</h3>
-    <p>Tell us your passenger count, luggage and travel plan.</p>
-    <button class="btn" onclick="openBooking('Custom Vehicle Requirement')">GET A QUOTE</button></div>
-  </div>
- </div>
-</section>
+    const TOURS = [
+      { tag: "TEMPLE TOUR", name: "Temple Tour", desc: "Kanchipuram, Tirupati, Madurai, Rameshwaram & Pondicherry.", rate: "From ₹1,600" },
+      { tag: "FAMILY TOUR", name: "Family Tour", desc: "Ooty, Kodaikanal, Munnar, Wayanad & beaches.", rate: "From ₹4,200" },
+      { tag: "GROUP TOUR", name: "Group Tour", desc: "Weddings, NRI guests & Tempo Traveller fleets.", rate: "Custom Quote" },
+      { tag: "AIRPORT & RAILWAY", name: "Airport & Railway Transfer", desc: "Chennai Airport, Central, Egmore, Katpadi & Arakkonam.", rate: "From ₹1,800" }
+    ];
 
-<section class="feature-band" id="tariffs">
- <div class="section">
-  <div class="section-head">
-   <div class="eyebrow">TRANSPARENT PRICING</div>
-   <h2>Our <span class="gold">Tariff Details</span></h2>
-   <p>Published rates below are the confirmed packages currently available.</p>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <h3>Maruti Suzuki Ertiga</h3>
-    <p>Outstation package</p>
-    <table class="tariff">
-     <tr><td>Package</td><td><b>₹5,800</b></td></tr>
-     <tr><td>Included distance</td><td>300 KM / day</td></tr>
-     <tr><td>Driver allowance</td><td>₹800 / day</td></tr>
-     <tr><td>Extra distance</td><td>₹18 / KM</td></tr>
-    </table>
-    <p class="note">Toll, state permit, parking and hill station charges extra.</p>
-    <button class="btn" onclick="openBooking('Ertiga Outstation')">BOOK ERTIGA</button>
-   </div>
-   <div class="card">
-    <h3>Tempo Traveller – Local</h3>
-    <p>Local package</p>
-    <table class="tariff">
-     <tr><td>Package amount</td><td><b>₹6,000</b></td></tr>
-     <tr><td>Included distance</td><td>50 KM</td></tr>
-     <tr><td>Included time</td><td>3 Hours</td></tr>
-     <tr><td>Extra distance</td><td>₹50 / KM</td></tr>
-     <tr><td>Extra time</td><td>₹500 / Hour</td></tr>
-    </table>
-    <p class="note">When both limits are exceeded, the higher excess charge is applied, not both added together.</p>
-    <button class="btn" onclick="openBooking('Tempo Traveller Local')">BOOK TEMPO</button>
-   </div>
-   <div class="card">
-    <h3>Other Fleet & Packages</h3>
-    <p>Cars, SUVs, Mini Buses and Buses.</p>
-    <ul class="clean">
-     <li>One-way drop taxi</li>
-     <li>Outstation return trips</li>
-     <li>Multi-day tours</li>
-     <li>Airport and corporate travel</li>
-     <li>Custom group packages</li>
-    </ul>
-    <p class="note">Rates depend on vehicle, date, distance and trip duration. Request a personalised quotation.</p>
-    <button class="btn" onclick="openBooking('Custom Tariff Enquiry')">REQUEST TARIFF</button>
-   </div>
-  </div>
- </div>
-</section>
+    const FLEET = [
+      { tag: "SEDAN 4+1", name: "Swift Dzire CNG", desc: "Clean AC airport & city sedan.", rate: "₹14/km • ₹400 Bata" },
+      { tag: "SUV 6+1", name: "Maruti Ertiga Tour M", desc: "Signature South India family SUV (TN21BS4980).", rate: "₹18/km • ₹500 Bata" },
+      { tag: "VIP SUV 6+1", name: "Toyota Innova Crysta", desc: "Captain seats for NRI & VIP travel.", rate: "₹22/km • ₹600 Bata" },
+      { tag: "COACH 12–17", name: "Tempo Traveller", desc: "Group pilgrimage & corporate coach.", rate: "₹26/km • ₹800 Bata" }
+    ];
 
-<section id="estimate">
- <div class="section">
-  <div class="section-head">
-   <div class="eyebrow">PLAN BEFORE YOU TRAVEL</div>
-   <h2>Route & <span class="gold">Fare Estimator</span></h2>
-   <p>Enter your pickup and destination to calculate approximate road distance.</p>
-  </div>
-  <div class="calculator">
-   <div class="fields">
-    <div class="field"><label>Pickup Location</label>
-     <input id="pickup" value="Kanchipuram" placeholder="Enter pickup"></div>
-    <div class="field"><label>Drop Location</label>
-     <input id="drop" placeholder="Example: Tiruvannamalai"></div>
-    <div class="field"><label>Vehicle</label>
-     <select id="vehicle">
-      <option value="ertiga">Maruti Suzuki Ertiga</option>
-      <option value="tempo">Tempo Traveller – Local</option>
-      <option value="other">Other Vehicle – Request Quote</option>
-     </select></div>
-    <div class="field"><label>Trip Type</label>
-     <select id="tripType">
-      <option value="oneway">One Way</option>
-      <option value="return">Round Trip</option>
-      <option value="local">Local Package</option>
-     </select></div>
-    <div class="field"><label>Travel Date</label><input type="date" id="travelDate"></div>
-    <div class="field"><label>Passengers</label><input type="number" id="passengers" min="1" value="2"></div>
-    <div class="field full"><button class="btn" onclick="calculateRoute()">CALCULATE DISTANCE & FARE</button></div>
-   </div>
-   <div class="result" id="routeResult">
-    <p>Enter your destination and calculate your estimated road distance.</p>
-   </div>
-   <p class="note">Distance is retrieved from the OSRM road-routing service when available. It is an estimate, not a confirmed quote. Actual route, vehicle availability, waiting time, tolls and permits may change the final fare. Tempo Traveller local package applies only to eligible local trips.</p>
-  </div>
- </div>
-</section>
+    const DIST_MAP = {
+      "Kanchipuram HQ|Chennai Airport": [75, "2h"],
+      "Kanchipuram HQ|Puducherry (Pondicherry)": [125, "3h"],
+      "Kanchipuram HQ|Tirupati": [120, "3h"],
+      "Kanchipuram HQ|Tiruvannamalai": [135, "3h"],
+      "Kanchipuram HQ|Mahabalipuram": [68, "1.5h"],
+      "Kanchipuram HQ|Bengaluru": [275, "5.5h"]
+    };
 
-<section class="feature-band" id="why">
- <div class="section two">
-  <div>
-   <div class="eyebrow">THE JAS ROYAL EXPERIENCE</div>
-   <h2>Travel with <span class="gold">Peace of Mind</span></h2>
-   <ul class="clean">
-    <li>Professional travel coordination</li>
-    <li>Vehicle options for individuals and groups</li>
-    <li>Customised routes and tour planning</li>
-    <li>Advance booking enquiry support</li>
-    <li>Clear package and quotation communication</li>
-    <li>Service coverage across Tamil Nadu and South India</li>
-   </ul>
-  </div>
-  <img class="photo" src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85" alt="Luxury vehicle">
- </div>
-</section>
+    function renderCards(targetId, list) {
+      const el = document.getElementById(targetId);
+      el.innerHTML = list.map(item => `
+        <div class="t-card">
+          <div>
+            <div class="t-tag">${item.tag}</div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="t-rate">${item.rate}</div>
+          </div>
+          <div class="act-grid">
+            <a class="c-call" href="tel:${PRIMARY_NUM}">Call ${PRIMARY_NUM}</a>
+            <a class="c-wa" href="https://wa.me/91${PRIMARY_NUM}?text=${encodeURIComponent('JAS Royal Mobility - ' + item.name)}" target="_blank" rel="noopener">WA ${PRIMARY_NUM}</a>
+            <button class="c-book" onclick="openBookingModal('${item.name}', '${item.tag}', '${item.rate}')">Book ${item.name} →</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
-<section id="faq">
- <div class="section faq">
-  <div class="section-head"><div class="eyebrow">HELP & INFORMATION</div>
-   <h2>Frequently Asked <span class="gold">Questions</span></h2></div>
-  <details><summary>How do I book a vehicle?</summary><p>Choose a service, submit your travel details and continue through WhatsApp. Our team can confirm availability and the final quotation.</p></details>
-  <details><summary>Do you provide outstation trips?</summary><p>Yes. One-way drops, return journeys and multi-day travel enquiries are accepted.</p></details>
-  <details><summary>Are toll and parking included?</summary><p>For the published Ertiga tariff, toll, state permit, parking and hill station charges are additional.</p></details>
-  <details><summary>Is the online fare final?</summary><p>No. The fare estimator provides an indicative estimate. Final pricing is confirmed after reviewing the route, vehicle, date and trip details.</p></details>
-  <details><summary>Can I request a temple tour?</summary><p>Yes. Select Temple Tour and share your temples, travel date, passenger count and pickup location.</p></details>
- </div>
-</section>
+    function setLang(l) {
+      lang = l;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const map = {
+        ta: "JAS Royal Mobility — கார்ப்பரேட் & லக்சரி தென்னிந்திய பயணம்",
+        en: "JAS Royal Mobility — Signature South India Mobility",
+        hi: "JAS Royal Mobility — कॉर्पोरेट एवं लक्ज़री दक्षिण भारत यात्रा",
+        kn: "JAS Royal Mobility — ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು ಲಕ್ಸುರಿ ದಕ್ಷಿಣ ಭಾರತ ಪ್ರಯಾಣ",
+        ml: "JAS Royal Mobility — കോർപ്പറേറ്റ് & ലക്ഷ്വറി സൗത്ത് ഇന്ത്യ യാത്ര",
+        te: "JAS Royal Mobility — కార్పొరేట్ & లగ్జరీ సౌత్ ఇండియా ప్రయాణం"
+      };
+      document.getElementById("heroTitle").textContent = map[l] || map.ta;
+    }
 
-<section class="feature-band" id="contact">
- <div class="section">
-  <div class="section-head">
-   <div class="eyebrow">LET'S PLAN YOUR NEXT JOURNEY</div>
-   <h2>Contact <span class="gold">JAS ROYAL MOBILITY</span></h2>
-   <p>Premium Travel & Transport – Kanchipuram</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="symbol">📞</div><h3>Call Us</h3>
-    <p>Speak to our travel booking team.</p>
-    <a class="btn" href="tel:+919790064442">97900 64442</a></div>
-   <div class="card"><div class="symbol">💬</div><h3>WhatsApp</h3>
-    <p>Send your travel requirements and receive booking assistance.</p>
-    <a class="btn green" href="https://wa.me/919790064442" target="_blank">CHAT ON WHATSAPP</a></div>
-   <div class="card"><div class="symbol">📍</div><h3>Our Base</h3>
-    <p>Kanchipuram, Tamil Nadu, India.</p>
-    <a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=Kanchipuram+Tamil+Nadu" target="_blank">VIEW LOCATION</a></div>
-  </div>
- </div>
-</section>
-</main>
+    function drawRoute() {
+      const from = document.getElementById("routeFrom").value;
+      const to = document.getElementById("routeTo").value;
+      const rate = Number(document.getElementById("routeVeh").value);
+      const key = `${from}|${to}`;
+      const rev = `${to}|${from}`;
+      const [km, hr] = DIST_MAP[key] || DIST_MAP[rev] || [160, "3.5h"];
+      const est = Math.max(3200, km * rate);
+      document.getElementById("svgFrom").textContent = from;
+      document.getElementById("svgTo").textContent = to;
+      document.getElementById("svgMid").textContent = `~${km} km • ~${hr}`;
+      document.getElementById("routeStats").textContent = `Est. Distance: ${km} km • Est. Time: ${hr} • Indicative Fare: ₹${est.toLocaleString("en-IN")}`;
+      return { from, to, km, est };
+    }
 
-<footer>
- <div class="section footer-grid">
-  <div><div class="brand">JAS ROYAL MOBILITY</div>
-   <p style="margin-top:12px">Premium Travel & Transport. Your trusted partner for local rides, outstation journeys, temple tours, family travel and corporate mobility.</p>
-   <p style="margin-top:15px">Kanchipuram, Tamil Nadu, India.</p>
-  </div>
-  <div><h3 class="gold">Quick Links</h3>
-   <a href="#about">About Us</a><a href="#services">Our Services</a>
-   <a href="#fleet">Our Fleet</a><a href="#tariffs">Tariffs</a>
-   <a href="#estimate">Fare Estimator</a></div>
-  <div><h3 class="gold">Bookings</h3>
-   <a href="tel:+919790064442">Call: 9790064442</a>
-   <a href="https://wa.me/919790064442" target="_blank">WhatsApp Booking</a>
-   <a href="#contact">Contact Us</a></div>
- </div>
- <div style="text-align:center;padding:18px;border-top:1px solid #ffffff15;color:#8993a0;font-size:12px">
-  © <span id="year"></span> JAS ROYAL MOBILITY. All Rights Reserved.
- </div>
-</footer>
+    function bookMappedRoute() {
+      const r = drawRoute();
+      openBookingModal(`${r.from} → ${r.to}`, "Mapped Corridor", `₹${r.est.toLocaleString("en-IN")}`);
+      document.getElementById("mPickup").value = r.from;
+      document.getElementById("mDrop").value = r.to;
+    }
 
-<div class="float">
- <a class="wa" href="https://wa.me/919790064442?text=Hello%20JAS%20ROYAL%20MOBILITY%2C%20I%20need%20a%20booking." target="_blank">WhatsApp</a>
- <a class="call" href="tel:+919790064442">Call Now</a>
-</div>
+    function openBookingModal(service, tag, fare) {
+      document.getElementById("modalTitle").textContent = `JAS Royal Mobility — ${service}`;
+      document.getElementById("mService").value = `${service} (${tag})`;
+      document.getElementById("mFare").value = fare;
+      document.getElementById("bookingModal").classList.add("open");
+    }
+    function closeBookingModal() { document.getElementById("bookingModal").classList.remove("open"); }
 
-<!-- Individual service booking popup -->
-<div class="modal" id="bookingModal">
- <div class="modal-box">
-  <div class="modal-top">
-   <div><div class="eyebrow">JAS ROYAL MOBILITY</div><h2 id="modalTitle">Booking Enquiry</h2></div>
-   <button class="close" onclick="closeBooking()" aria-label="Close">×</button>
-  </div>
-  <div class="fields">
-   <div class="field"><label>Your Name</label><input id="bName" placeholder="Full name"></div>
-   <div class="field"><label>Mobile Number</label><input id="bPhone" type="tel" placeholder="Your contact number"></div>
-   <div class="field"><label>Pickup Location</label><input id="bPickup" placeholder="Pickup location"></div>
-   <div class="field"><label>Drop Location</label><input id="bDrop" placeholder="Destination"></div>
-   <div class="field"><label>Travel Date</label><input id="bDate" type="date"></div>
-   <div class="field"><label>Travel Time</label><input id="bTime" type="time"></div>
-   <div class="field"><label>Passengers</label><input id="bPassengers" type="number" min="1" value="2"></div>
-   <div class="field"><label>Vehicle</label>
-    <select id="bVehicle">
-     <option>Premium Car</option><option>SUV</option><option>Tempo Traveller</option>
-     <option>Mini Bus</option><option>Bus</option><option>As advised</option>
-    </select></div>
-   <div class="field full"><label>Additional Requirements</label>
-    <textarea id="bNotes" rows="3" placeholder="Return trip, temple stops, luggage, number of days, etc."></textarea></div>
-   <div class="field full"><button class="btn green" onclick="sendBooking()">SEND BOOKING ENQUIRY ON WHATSAPP</button></div>
-  </div>
-  <p class="note">Submitting opens WhatsApp with your enquiry. Booking is confirmed only after our team responds.</p>
- </div>
-</div>
+    function buildModalBrief() {
+      const ref = "JRM-" + String(Date.now()).slice(-6);
+      const svc = document.getElementById("mService").value;
+      const fare = document.getElementById("mFare").value;
+      const name = document.getElementById("mName").value.trim() || "Guest";
+      const phone = document.getElementById("mPhone").value.trim() || "Not provided";
+      const pickup = document.getElementById("mPickup").value.trim();
+      const drop = document.getElementById("mDrop").value.trim() || "As planned";
+      const date = document.getElementById("mDate").value || "Flexible";
+      const region = document.getElementById("mRegion").value;
 
-<script>
-const PHONE = "919790064442";
+      return (
+        `★ JAS ROYAL MOBILITY — DISPATCH BRIEF (${lang.toUpperCase()} + EN + தமிழ்) ★\n` +
+        `Ref ID: ${ref} | HQ: Kanchipuram (04427264447)\n` +
+        `Service / சேவை: ${svc} | Tariff: ${fare}\n` +
+        `Guest / பெயர்: ${name} | Phone / போன்: ${phone}\n` +
+        `Corridor / பகுதி: ${pickup} → ${drop} (${region})\n` +
+        `Date / தேதி: ${date}\n` +
+        `Primary WA/Call: ${PRIMARY_NUM} | Alt: ${ALT_NUM}`
+      );
+    }
 
-let currentService = "General Travel Booking";
+    function dispatchModalWhatsApp() {
+      const text = buildModalBrief();
+      document.getElementById("mPreview").textContent = text;
+      window.open(`https://wa.me/91${PRIMARY_NUM}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+    function copyModalBrief() {
+      const text = buildModalBrief();
+      navigator.clipboard?.writeText(text);
+      document.getElementById("mPreview").textContent = "Copied:\n\n" + text;
+    }
 
-const translations = {
- en:{
-  home:"HOME",about:"ABOUT",services:"SERVICES",fleet:"OUR FLEET",
-  tariffs:"TARIFFS",estimate:"FARE ESTIMATE",contact:"CONTACT"
- },
- ta:{
-  home:"முகப்பு",about:"எங்களைப் பற்றி",services:"சேவைகள்",
-  fleet:"வாகனங்கள்",tariffs:"கட்டணங்கள்",estimate:"கட்டண மதிப்பீடு",contact:"தொடர்பு"
- },
- hi:{
-  home:"होम",about:"हमारे बारे में",services:"सेवाएं",
-  fleet:"वाहन",tariffs:"किराया",estimate:"किराया अनुमान",contact:"संपर्क"
- },
- kn:{
-  home:"ಮುಖಪುಟ",about:"ನಮ್ಮ ಬಗ್ಗೆ",services:"ಸೇವೆಗಳು",
-  fleet:"ವಾಹನಗಳು",tariffs:"ದರಗಳು",estimate:"ದರ ಅಂದಾಜು",contact:"ಸಂಪರ್ಕ"
- },
- ml:{
-  home:"ഹോം",about:"ഞങ്ങളെക്കുറിച്ച്",services:"സേവനങ്ങൾ",
-  fleet:"വാഹനങ്ങൾ",tariffs:"നിരക്കുകൾ",estimate:"നിരക്ക് കണക്കുകൂട്ടൽ",contact:"ബന്ധപ്പെടുക"
- },
- te:{
-  home:"హోమ్",about:"మా గురించి",services:"సేవలు",
-  fleet:"వాహనాలు",tariffs:"ధరలు",estimate:"ఛార్జీ అంచనా",contact:"సంప్రదించండి"
- }
-};
-
-document.getElementById("language").addEventListener("change",function(){
- const t=translations[this.value] || translations.en;
- document.querySelectorAll("[data-t]").forEach(el=>{
-  const key=el.getAttribute("data-t");
-  if(t[key]) el.textContent=t[key];
- });
- document.documentElement.lang=this.value;
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-function openBooking(service){
- currentService=service;
- document.getElementById("modalTitle").textContent=service+" – Booking Enquiry";
- document.getElementById("bookingModal").classList.add("show");
- const vehicle=document.getElementById("bVehicle");
- if(service.toLowerCase().includes("tempo"))vehicle.value="Tempo Traveller";
- else if(service.toLowerCase().includes("bus"))vehicle.value="Bus";
- else if(service.toLowerCase().includes("suv"))vehicle.value="SUV";
- else if(service.toLowerCase().includes("ertiga"))vehicle.value="Premium Car";
-}
-function closeBooking(){
- document.getElementById("bookingModal").classList.remove("show");
-}
-document.getElementById("bookingModal").addEventListener("click",e=>{
- if(e.target.id==="bookingModal")closeBooking();
-});
-
-function sendBooking(){
- const name=document.getElementById("bName").value.trim();
- const phone=document.getElementById("bPhone").value.trim();
- const pickup=document.getElementById("bPickup").value.trim();
- const drop=document.getElementById("bDrop").value.trim();
- const date=document.getElementById("bDate").value;
- const time=document.getElementById("bTime").value;
- const passengers=document.getElementById("bPassengers").value;
- const vehicle=document.getElementById("bVehicle").value;
- const notes=document.getElementById("bNotes").value.trim();
-
- if(!name||!phone||!pickup||!drop||!date){
-  alert("Please enter your name, mobile number, pickup, destination and travel date.");
-  return;
- }
- if(!/^[0-9+\-\s]{8,15}$/.test(phone)){
-  alert("Please enter a valid mobile number.");
-  return;
- }
-
- const message=
- "JAS ROYAL MOBILITY – BOOKING ENQUIRY\n\n"+
- "Service: "+currentService+"\n"+
- "Name: "+name+"\nCustomer Mobile: "+phone+
- "\nPickup: "+pickup+"\nDrop: "+drop+
- "\nDate: "+date+"\nTime: "+(time||"Not specified")+
- "\nPassengers: "+passengers+
- "\nVehicle: "+vehicle+
- "\nRequirements: "+(notes||"None")+
- "\n\nPlease confirm availability and final fare.";
-
- window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
-}
-
-async function geocode(place){
- const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(place+", Tamil Nadu, India");
- const response=await fetch(url);
- if(!response.ok)throw new Error("Location search unavailable");
- const data=await response.json();
- if(!data.length)throw new Error("Location not found: "+place);
- return {lat:Number(data[0].lat),lon:Number(data[0].lon)};
-}
-
-async function getRoadDistance(a,b){
- const url="https://router.project-osrm.org/route/v1/driving/"+
- a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=false";
- const response=await fetch(url);
- if(!response.ok)throw new Error("Road distance service unavailable");
- const data=await response.json();
- if(!data.routes||!data.routes.length)throw new Error("No driving route found");
- return data.routes[0].distance/1000;
-}
-
-function money(n){
- return "₹"+Math.round(n).toLocaleString("en-IN");
-}
-
-async function calculateRoute(){
- const pickup=document.getElementById("pickup").value.trim();
- const drop=document.getElementById("drop").value.trim();
- const vehicle=document.getElementById("vehicle").value;
- const trip=document.getElementById("tripType").value;
- const output=document.getElementById("routeResult");
-
- if(!pickup||!drop){alert("Enter pickup and drop locations.");return;}
- output.innerHTML="<p>Finding locations and calculating road distance…</p>";
-
- try{
-  const [a,b]=await Promise.all([geocode(pickup),geocode(drop)]);
-  let km=await getRoadDistance(a,b);
-  if(trip==="return")km=km*2;
-
-  let fareText="Quotation required";
-  let detail="Final quotation depends on vehicle availability and confirmed trip details.";
-
-  if(vehicle==="ertiga"){
-   const days=1;
-   const packageKM=300*days;
-   const base=5800*days;
-   const driver=800*days;
-   const extra=Math.max(0,km-packageKM);
-   const fare=base+driver+extra*18;
-   fareText=money(fare);
-   detail="Ertiga estimate: ₹5,800 package + ₹800 driver allowance for one day, with ₹18 per KM beyond 300 KM. Toll, state permit, parking and hill station charges extra.";
-  }else if(vehicle==="tempo" && trip==="local"){
-   const distanceExtra=Math.max(0,km-50)*50;
-   const timeText="Local package includes 3 hours. Extra time is ₹500 per hour.";
-   fareText=money(6000+distanceExtra);
-   detail="Tempo Traveller local package: ₹6,000 for 50 KM / 3 hours. Distance excess shown here; time excess is calculated after actual duration is known. If both exceed, only the higher excess charge applies. "+timeText;
-  }
-
-  output.innerHTML=
-   "<p>Pickup: <b>"+escapeHTML(pickup)+"</b></p>"+
-   "<p>Destination: <b>"+escapeHTML(drop)+"</b></p>"+
-   "<p>Approx. road distance: <strong>"+km.toFixed(1)+" KM</strong></p>"+
-   "<p>Indicative fare: <strong>"+fareText+"</strong></p>"+
-   "<p class='note'>"+escapeHTML(detail)+"</p>"+
-   "<button class='btn green' style='margin-top:15px' onclick='bookEstimate()'>SEND THIS ROUTE ON WHATSAPP</button>";
-
-  window.lastEstimate={pickup,drop,km:km.toFixed(1),vehicle,trip,fare:fareText};
- }catch(err){
-  output.innerHTML="<p>"+escapeHTML(err.message)+"</p><p class='note'>Please check the place names or send the route as a WhatsApp enquiry.</p>";
- }
-}
-
-function bookEstimate(){
- const e=window.lastEstimate;
- if(!e)return;
- const message="JAS ROYAL MOBILITY – ROUTE ENQUIRY\nPickup: "+e.pickup+
- "\nDrop: "+e.drop+"\nApprox. Distance: "+e.km+
- " KM\nVehicle: "+e.vehicle+"\nTrip: "+e.trip+
- "\nIndicative Fare: "+e.fare+
- "\nPlease confirm final fare and availability.";
- window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
-}
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-</script>
+    renderCards("serviceCards", SERVICES);
+    renderCards("tourCards", TOURS);
+    renderCards("fleetCards", FLEET);
+    drawRoute();
+  </script>
 </body>
 </html>
